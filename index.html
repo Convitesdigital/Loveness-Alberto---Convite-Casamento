@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Casamento - Loveness & Alberto</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts para Tipografia Elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcfbfa;
+            overflow-x: hidden;
+        }
+        .serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        @keyframes floatEffect {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-element {
+            animation: floatEffect 4s ease-in-out infinite;
+        }
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .content-z {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="text-neutral-800 antialiased selection:bg-amber-200">
+
+    <!-- Canvas para Efeitos Especiais (Brilhos Dourados) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Player de Áudio Fixo -->
+    <div class="fixed bottom-4 right-4 z-50 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-lg border border-amber-800/20 flex items-center gap-2 content-z">
+        <button id="btn-music" class="w-10 h-10 rounded-full bg-[#1e2d24] text-amber-400 flex items-center justify-center hover:bg-[#2a3f33] transition-colors focus:outline-none">
+            <svg id="icon-play" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <span class="text-xs font-medium text-[#1e2d24] pr-2 hidden md:inline">Música de Fundo</span>
+        <audio id="bg-music" loop src="New Project (mp3cut.net).mp3"></audio>
+    </div>
+
+    <!-- SEÇÃO 1: Capa -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center bg-[#1e2d24] text-white px-4 text-center py-12 overflow-hidden content-z">
+        <div class="absolute inset-0 opacity-15 bg-[url('https://images.unsplash.com/photo-1519741497674-611481863552')] bg-cover bg-center filter blur-sm transition-transform duration-1000 scale-105"></div>
+        
+        <div class="relative z-10 max-w-md w-full flex flex-col items-center space-y-6">
+            <span class="serif-title tracking-[0.3em] text-xs uppercase text-amber-400/90 animate-pulse">Convite de Casamento</span>
+            
+            <!-- Foto dos Noivos -->
+            <div class="w-60 h-60 rounded-full border-4 border-amber-400/60 p-1 overflow-hidden shadow-2xl bg-neutral-700 floating-element transition-all duration-500 hover:scale-105">
+                <img src="PERFILLL.jpeg" alt="Loveness e Alberto" class="w-full h-full object-cover rounded-full">
+            </div>
+
+            <div class="space-y-2 pt-4">
+                <h1 class="serif-title text-5xl font-light tracking-wide">Loveness &amp; Alberto</h1>
+            </div>
+            
+            <p class="tracking-widest text-sm uppercase text-neutral-300 pt-2">31 de Outubro de 2026</p>
+            
+            <a href="#conteudo" id="btn-abrir" class="serif-title tracking-widest text-sm uppercase border border-amber-400/50 px-8 py-3 rounded-full hover:bg-amber-400 hover:text-[#1e2d24] transition-all duration-300 shadow-lg shadow-black/30 mt-6">
+                Abrir Convite
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTEÚDO DO CONVITE -->
+    <div id="conteudo" class="max-w-xl mx-auto px-4 py-16 text-center space-y-16 content-z">
+        
+        <!-- Versículo Bíblico -->
+        <div class="space-y-4 px-6">
+            <p class="serif-title text-xl italic text-neutral-600 leading-relaxed">
+                "Por isso, deixará o homem o seu pai e a sua mãe e se unirá à sua mulher, e serão ambos uma carne."
+            </p>
+            <span class="text-xs tracking-wider text-amber-700 font-medium block">— Gênesis 2:24</span>
+        </div>
+
+        <hr class="border-t border-neutral-200 w-1/4 mx-auto">
+
+        <!-- Família & Noivos -->
+        <div class="space-y-12">
+            <!-- Noiva e Pais -->
+            <div class="space-y-4">
+                <div class="w-40 h-40 rounded-full border-2 border-amber-700/20 p-1 mx-auto overflow-hidden shadow-md transition-transform duration-300 hover:scale-105">
+                    <img src="WhatsApp Image 2026-06-21 at 16.02.19.jpeg" alt="Noiva Loveness" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="space-y-2">
+                    <h3 class="serif-title text-3xl text-[#2a3f33] font-semibold">Loveness Américo Levi</h3>
+                    <p class="text-xs text-neutral-500 uppercase tracking-widest">Filha de</p>
+                    <p class="text-sm text-neutral-700 font-medium">Américo Levi Vilanculos &amp; Anita José Vilanculos</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center text-amber-500 my-4">
+                <svg class="w-6 h-6 fill-current animate-bounce" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.5 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+
+            <!-- Noivo e Pais -->
+            <div class="space-y-4">
+                <div class="w-40 h-40 rounded-full border-2 border-amber-700/20 p-1 mx-auto overflow-hidden shadow-md transition-transform duration-300 hover:scale-105">
+                    <img src="BACK.jpeg" alt="Noivo Alberto" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="space-y-2">
+                    <h3 class="serif-title text-3xl text-[#2a3f33] font-semibold">Alberto Hermenegildo Boane</h3>
+                    <p class="text-xs text-neutral-500 uppercase tracking-widest">Filho de</p>
+                    <p class="text-sm text-neutral-700 font-medium">Hermenegildo Francisco Boane <span class="text-xs text-neutral-400 italic">(Em Memória)</span></p>
+                    <p class="text-sm text-neutral-700 font-medium">&amp; Alice David Uate</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-t border-neutral-200 w-1/4 mx-auto">
+
+        <!-- Detalhes do Evento -->
+        <div class="space-y-8">
+            <h2 class="serif-title text-3xl text-amber-800 italic">O Grande Dia</h2>
+            <p class="text-xl font-medium text-[#1e2d24]">31 de Outubro de 2026</p>
+
+            <div class="grid grid-cols-1 gap-4 pt-2">
+                <!-- Local Religioso -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-neutral-100 space-y-3">
+                    <span class="text-xs font-semibold tracking-widest text-amber-700 uppercase">Cerimónia Religiosa</span>
+                    <p class="font-medium text-sm">Igreja Metodista Unida de Moçambique - CP Malanga</p>
+                    <p class="text-xs text-neutral-500">Horário: 09:30</p>
+
+
+<a href="https://maps.app.goo.gl/MXLdSmfvdjzRtZtt9?g_st=aw" target="_blank" class="inline-flex items-center gap-2 text-xs bg-[#1e2d24] text-white px-5 py-2.5 rounded-full hover:bg-amber-700 transition-colors w-full justify-center font-medium mt-2">
+  Local Religioso no Mapa
+                    </a>
+                </div>
+
+                <!-- Registo Civil -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-neutral-100 space-y-3">
+                    <span class="text-xs font-semibold tracking-widest text-amber-700 uppercase">Registo Civil</span>
+                    <p class="font-medium text-sm">Quinta das Bungavílias - Mahotas</p>
+                    <p class="text-xs text-neutral-500">Horário: 13:30</p>
+
+                   <a href="https://maps.app.goo.gl/MXLdSmfvdjzRtZtt9?g_st=aw" target="_blank" class="inline-flex items-center gap-2 text-xs bg-[#1e2d24] text-white px-5 py-2.5 rounded-full hover:bg-amber-700 transition-colors w-full justify-center font-medium mt-2">
+                     Local do Registo Civil
+                   </a>
+
+                </div>
+
+                <!-- Copo de Água -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-neutral-100 space-y-3">
+                    <span class="text-xs font-semibold tracking-widest text-amber-700 uppercase">Recepção / Copo de Água</span>
+                    <p class="font-medium text-sm">Quinta das Bungavílias - Mahotas</p>
+                    <a href="https://maps.app.goo.gl/rNYWDgQ7rQXJD8zP6?g_st=iw" class="inline-flex items-center gap-2 text-xs bg-[#1e2d24] text-white px-5 py-2.5 rounded-full hover:bg-amber-700 transition-colors w-full justify-center font-medium mt-2">
+                        Local do Copo de Água
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restrição Crianças -->
+        <div class="bg-amber-50/60 rounded-xl p-4 border border-amber-800/10 max-w-sm mx-auto">
+            <p class="text-xs text-amber-900 font-medium italic tracking-wide">
+                ✨ Nota carinhosa: Para garantirmos o conforto e o alinhamento do protocolo do evento, informamos que o convite não é extensivo a crianças. Contamos com a sua compreensão.
+            </p>
+        </div>
+
+        <hr class="border-t border-neutral-200 w-1/4 mx-auto">
+
+        <!-- PRESENTES -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border border-neutral-100 text-left space-y-6">
+            <div class="text-center">
+                <h3 class="serif-title text-2xl text-amber-800 uppercase tracking-wider font-semibold">Presentes dos Noivos</h3>
+            </div>
+
+            <div class="bg-neutral-50 p-4 rounded-xl border border-neutral-200/60 space-y-2">
+                <p class="text-xs uppercase font-semibold text-neutral-500 tracking-wider">Presentes Materiais</p>
+                <p class="text-sm text-neutral-700">Disponibilizamos uma lista especial de presentes na loja <strong class="text-[#1e2d24]">Casa das Loiças</strong>.</p>
+                <div class="flex gap-2 pt-1">
+     
+<a href="tel:+258879622608" class="flex-1 inline-flex items-center justify-center gap-2 text-xs border border-amber-700/30 text-amber-900 py-2 rounded-lg hover:bg-amber-50 font-medium text-center">
+                        📞 Ligar: +258 879622608
+</a>
+
+                    <a href="https://maps.app.goo.gl/nha3vcf7UWf9urgk8?g_st=aw" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 text-xs border border-amber-700/30 text-amber-900 py-2 rounded-lg hover:bg-amber-50 font-medium text-center">
+                        📍 Ver no mapa
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-xs uppercase font-semibold text-neutral-500 tracking-wider">Presentes em Dinheiro</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 bg-neutral-50 rounded-xl border border-neutral-200">
+                        <p class="font-bold text-[#1e2d24]">BIM Millenium IZI</p>
+                        <p class="text-neutral-600">Conta: 328899259</p>
+                        <p class="text-[10px] text-neutral-500 break-all">NIB: 000100000032889925957</p>
+                    </div>
+                    <div class="p-3 bg-neutral-50 rounded-xl border border-neutral-200">
+                        <p class="font-bold text-[#1e2d24]">BCI</p>
+                        <p class="text-neutral-600">Conta: 14384227110001</p>
+                        <p class="text-[10px] text-neutral-500 break-all">NIB: 000800004384227110195</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-neutral-50 rounded-xl border border-neutral-200 text-xs">
+                    <p class="text-[10px] uppercase font-semibold text-neutral-400">Titular das Contas</p>
+                    <p class="font-medium text-neutral-800">Alberto Hermenegildo Boane</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white">
+                    <div class="p-3 bg-[#e61c24] rounded-xl flex justify-between items-center">
+                        <div><p class="font-bold">M-Pesa</p><p class="text-xs font-mono">840424912</p></div>
+                        <span class="text-[10px] font-medium">Alberto Boane</span>
+                    </div>
+                    <div class="p-3 bg-[#f37022] rounded-xl flex justify-between items-center">
+                        <div><p class="font-bold">E-Mola</p><p class="text-xs font-mono">879622608</p></div>
+                        <span class="text-[10px] font-medium">Loveness Levi</span>
+                    </div>
+                </div>
+            </div>
+            <a href="https://wa.me/258879622608" target="_blank" class="w-full inline-flex items-center justify-center gap-2 text-xs bg-emerald-600 text-white py-3 rounded-xl hover:bg-emerald-700 font-medium transition-colors">
+                Contatar Organização via WhatsApp
+            </a>
+        </div>
+
+        <hr class="border-t border-neutral-200 w-1/4 mx-auto">
+
+        <!-- CONFIRMAÇÃO DE PRESENÇA (RSVP) -->
+        <div class="bg-neutral-50 rounded-3xl p-6 border border-neutral-200/60 text-left space-y-4">
+            <div class="text-center">
+                <span class="text-xs font-semibold tracking-widest text-amber-700 uppercase">R.S.V.P</span>
+                <h3 class="serif-title text-2xl text-[#1e2d24] mt-1">Confirmação de Presença</h3>
+            </div>
+            <form id="rsvp-form" class="space-y-4 pt-2 text-sm">
+                <div>
+                    <label class="block text-xs font-medium text-neutral-600 mb-1">Seu Nome Completo</label>
+                    <input type="text" id="rsvp-name" required class="w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-[#1e2d24]">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-medium text-neutral-600 mb-1">Seu Contacto / Telefone</label>
+                    <input type="tel" id="rsvp-phone" required class="w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-[#1e2d24]" placeholder="Ex: +258 8X XXX XXXX">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-600 mb-1">Irá comparecer?</label>
+                    <select id="rsvp-status" class="w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-[#1e2d24]">
+                        <option value="Sim, com certeza!">Sim, irei com certeza</option>
+                        <option value="Infelizmente não poderei.">Não poderei comparecer</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-[#1e2d24] text-white py-3 rounded-xl hover:bg-amber-800 transition-all font-medium text-xs uppercase tracking-wider">
+                    Confirmar via WhatsApp
+                </button>
+            </form>
+        </div>
+
+        <hr class="border-t border-neutral-200 w-1/4 mx-auto">
+
+        <!-- NOVA SEÇÃO: MAIS INFORMAÇÕES -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-neutral-100 text-center space-y-4">
+            <span class="text-xs font-semibold tracking-widest text-amber-700 uppercase block">Dúvidas ou Informações</span>
+            <h3 class="serif-title text-2xl text-[#1e2d24]">Mais Informações</h3>
+            <p class="text-xs text-neutral-500 max-w-xs mx-auto">Se necessitar de esclarecer qualquer dúvida sobre o evento, por favor contacte através dos números abaixo:</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-sm mx-auto pt-2">
+                <a href="tel:+258845868473" class="flex items-center justify-center gap-2 text-xs border border-neutral-200 text-neutral-700 py-3 rounded-xl hover:bg-neutral-50 font-medium transition-colors">
+                    <span>📞</span> +258 84 586 8473
+                </a>
+                <a href="tel:+258842162430" class="flex items-center justify-center gap-2 text-xs border border-neutral-200 text-neutral-700 py-3 rounded-xl hover:bg-neutral-50 font-medium transition-colors">
+                    <span>📞</span> +258 84 216 2430
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        const btnMusic = document.getElementById('btn-music');
+        const btnAbrir = document.getElementById('btn-abrir');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+
+        function playAudio() {
+            audio.play().then(() => {
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+            }).catch(e => console.log("Erro ao inicializar áudio."));
+        }
+
+        function pauseAudio() {
+            audio.pause();
+            iconPlay.classList.remove('hidden');
+            iconPause.classList.add('hidden');
+        }
+
+        btnAbrir.addEventListener('click', () => {
+            playAudio();
+        });
+
+        btnMusic.addEventListener('click', () => {
+            if (audio.paused) {
+                playAudio();
+            } else {
+                pauseAudio();
+            }
+        });
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value;
+            const phone = document.getElementById('rsvp-phone').value;
+            const status = document.getElementById('rsvp-status').value;
+            
+            const texto = `Olá Loveness e Alberto!%0A%0A*Confirmação de Presença*%0A%0A*Nome:* ${name}%0A*Contacto:* ${phone}%0A*Presença:* ${status}`;
+            window.open(`https://wa.me/258845868473?text=${texto}`, '_blank');
+        });
+
+        // Partículas Douradas
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.y += this.speedY; this.x += this.speedX;
+                if (this.y > canvas.height) { this.y = -10; this.x = Math.random() * canvas.width; }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+        function init() { for (let i = 0; i < 40; i++) { particlesArray.push(new Particle()); } }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].update(); particlesArray[i].draw(); }
+            requestAnimationFrame(animate);
+        }
+        init(); animate();
+    </script>
+</body>
+</html>
